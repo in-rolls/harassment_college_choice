@@ -12,7 +12,8 @@ examines how the willingness-to-pay numbers are produced.
 ## Status and version note
 
 - **No microdata yet.** The student survey is a licensed file in the World
-  Bank Microdata Library. Nothing here re-estimates the model.
+  Bank Microdata Library. Nothing here re-estimates the model. The data were
+  requested from the author by email on 6 November 2026.
 - **The text read is the 2021 working paper, not the AER version.** The AER
   manuscript is not public before publication. Claims may have changed.
 - **The 2026 package's numbers are nearly double the 2021 working paper's for
