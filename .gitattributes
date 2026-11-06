@@ -1,0 +1,2 @@
+# Keep the World Bank package byte-identical to the distributed archive.
+upstream/** -text

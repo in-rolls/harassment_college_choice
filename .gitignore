@@ -1,0 +1,5 @@
+*.zip
+.DS_Store
+paper/*.pdf
+paper/*.txt
+__pycache__/
