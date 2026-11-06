@@ -158,6 +158,10 @@ the sample's SES range. The same specification with a major-by-college choice
 set gives 6.10. For men the zero lies at 0.52 above the mean, near the top of
 the range.
 
+The score coefficient for women in column (2), 0.08 plus 0.26 per unit of SES,
+crosses zero 0.31 below the mean, at an SES rank near 0.19, so the quality
+trade-off is undefined for the poorest fifth of women in that column.
+
 The interaction also drops students with missing SES: 1,767 to 1,540 women and
 946 to 793 men.
 
