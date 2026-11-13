@@ -151,7 +151,7 @@ def detect_bad_indent(line_index, line, input_lines, indent, tab_space):
 
             # (next) line is inside an embedded loop, we don't check it here.
             # it will be checked when this function is applied on its
-            # correcponding loop level
+            # corresponding loop level
             if embedded_loops > 0:
                 j += 1
                 continue

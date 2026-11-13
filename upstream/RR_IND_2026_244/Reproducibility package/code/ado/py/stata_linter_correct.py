@@ -11,7 +11,7 @@ def update_comment_delimiter(comment_delimiter, line):
     '''
     This function detects if a line is opening a comment section
     in a Stata dofile. Comment sections are delimited by the
-    charaters "/*" and "*/"
+    characters "/*" and "*/"
     '''
     # if "/*" and "*/" are in the same line, never mind
     if re.search(r"\/\*.*\*\/", line):
@@ -141,7 +141,7 @@ def indent_in_bracket(input_file, output_file, indent, tab_space, linemax):
                 # redundant whitespaces
                 line_rstrip = re.sub(r"(\/\/)|(\/\*).*", r"", line).rstrip()
                 # if the line is not blank or has any command other than comments,
-                # do the followings
+                # do the following
                 if len(line_rstrip) > 0:
                     # check if the line starts with commands that potentially have curly brackets
                     # (but ignore if this line is the continuation from the previous line,
@@ -180,7 +180,7 @@ def indent_in_bracket(input_file, output_file, indent, tab_space, linemax):
                 if pair[2] == nest_level:
                     # get the position of where to start indentations
                     start_indent = len(input_lines[pair[0]]) - len(input_lines[pair[0]].lstrip())
-                    # for each line in the nest, do the followings
+                    # for each line in the nest, do the following
                     for j in range(pair[0] + 1, pair[1]):
                         # if the line is blank, ignore it
                         if len(input_lines[j].lstrip()) == 0:
@@ -213,7 +213,7 @@ def too_long_line(input_file, output_file, indent, tab_space, linemax):
                     ((line.lstrip() + "  ")[:2] == "//") # line contains a comment
                     ):
                     output_list.append(line)
-                # otherwise, do the followings
+                # otherwise, do the following
                 else:
                     # separate the comment part and the command part of the line
                     line_split_for_comment = re.split(r"//", line)
