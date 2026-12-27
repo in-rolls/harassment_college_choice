@@ -51,6 +51,7 @@ Full detail, with the source of each number, is in
 | Path | Contents |
 |---|---|
 | `notes/audit.md` | The audit: estimands, findings, open design questions, plan |
+| [Delhi commute and earnings](notes/delhi-commute-and-earnings.pdf) · [Markdown](notes/delhi-commute-and-earnings.md) | Could a safer ride preserve access to a more selective Delhi college? |
 | `scripts/derived_quantities.py` | Computes every derived number from the package tables |
 | `tabs/derived_quantities.md` | Output of that script |
 | `upstream/RR_IND_2026_244/` | World Bank reproducibility package, unmodified |
