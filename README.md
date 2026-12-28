@@ -16,8 +16,8 @@ examines how the willingness-to-pay numbers are produced.
   requested from the author by email on 6 November 2026.
 - **The text read is the 2021 working paper, not the AER version.** The AER
   manuscript is not public before publication. Claims may have changed.
-- **The 2026 package's numbers are nearly double the 2021 working paper's for
-  women, with identical coefficients.** The working paper scaled each
+- **Women's benchmark time and cost trade-offs nearly doubled between
+  versions, with small changes in coefficients.** The working paper scaled each
   trade-off by the within-choice-set standard deviation of safety (a factor of
   0.526 for women, 0.619 for men). The package tables do not. For women the
   benchmark rupee trade-off is INR 1,453 per month in 2021 and INR 2,750 in
@@ -33,11 +33,12 @@ Full detail, with the source of each number, is in
    confidence intervals. For women's safety-to-quality trade-off the mean
    moves from -10.5 to -21.4 across safety-surface variants while the median
    stays near -10.
-2. In the specification with controls, women's cost coefficient reaches zero
+2. In the specification with controls, women's mean cost coefficient reaches zero
    at a socio-economic index about 0.25 above the mean. The reported INR
-   10,600 per month is evaluated at the mean, next to that zero.
+   10,600 per month averages individual ratios with the SES interactions
+   set to zero.
 3. The mixed logit fits within about one log-likelihood point of a conditional
-   logit for women. Estimated taste heterogeneity is close to nil.
+   logit for women. This comparison alone cannot establish how much tastes vary.
 4. The safety index multiplies area safety by one minus a mode-specific
    harassment rate, so it is partly a function of travel mode. Public transit
    routes average -0.53 standard deviations and walking routes +1.51.

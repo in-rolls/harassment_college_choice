@@ -8,7 +8,7 @@ other coefficient, per standard deviation (SD) of route safety.
 ## 1. Ratio of mean coefficients against the reported mean MRS
 
 Coefficients are from Table 4 of the 2021 working paper (three
-decimals); the package reports the same benchmark coefficients to
+decimals). The package benchmark table reports coefficients to
 two decimals.
 
 | MRS | Column | Ratio of mean coefficients | Reported mean MRS |
@@ -93,7 +93,8 @@ INR 46 per hour at 26 days of 8 hours.
 
 Columns (2) and (4) interact each attribute with the SES index
 (rank-based, 0 to 1) minus its gender mean. The reported MRS uses
-the random-coefficient means only, which is the value at zero.
+the mean of individual ratios with the SES interactions set to zero.
+This illustration uses rounded group coefficients with interactions.
 
 | Column | SES minus gender mean | Cost coefficient | Safety/cost MRS, '000 INR/month | SES deviation where cost coefficient is zero |
 |---|---|---|---|---|

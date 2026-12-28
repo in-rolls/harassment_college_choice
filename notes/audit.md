@@ -30,15 +30,16 @@ mind.
   with a different headline ("women choose colleges that are 20 percent lower
   in the college-quality distribution than comparable men"), which this note
   cannot map to an estimate.
-- **The 2026 package reports trade-offs that are nearly double the 2021
-  working paper's for women, with the same coefficients.** The benchmark
-  coefficients and log-likelihood are unchanged (women: 0.705, 0.065, -0.014,
-  -0.256; log-likelihood -7,985.66 in 2021 and -7,985 in 2026). The working
+- **Women's benchmark time and cost trade-offs nearly double between
+  versions.** The coefficients are close. Table 4 in 2021 reports 0.705 for
+  safety and -0.256 for cost. The package's benchmark columns in the
+  robustness grid report 0.703 and -0.257. Both count 1,767 women, with
+  289,121 alternatives in 2021 and 289,285 in the package. The working
   paper multiplied each trade-off by one minus the share by which the
   within-choice-set standard deviation (SD) of safety falls below the overall
   SD: 0.526 for women and 0.619 for men. The package tables report the
   unscaled ratio. Dividing the 2021 numbers by those factors recovers the 2026
-  numbers to within 1 to 4 percent for time and cost
+  numbers to within 4 percent for time and cost
   ([derived quantities, section 2](../tabs/derived_quantities.md)). Which
   convention the AER text uses is not known.
 
@@ -77,8 +78,8 @@ The model is a mixed logit: coefficients vary across students according to an
 assumed distribution. Safety and quality coefficients follow a triangular
 distribution with an estimated mean and spread. Time and cost follow a
 "restricted triangular," where the spread is set equal to the mean, so that
-every student has the same sign. Models are estimated separately for women and
-men.
+the random part has the same sign across students. Models are estimated
+separately for women and men.
 
 | Claim | Unit and population | Estimand in the code | Uncertainty reported |
 |---|---|---|---|
@@ -120,11 +121,13 @@ trade-off among women:
 | 500m interpolation | 0.667 | 0.063 | -10.26 | -13.20 |
 | 1500m interpolation | 0.668 | 0.064 | -10.04 | -21.44 |
 
-The coefficients and the median barely move; the mean doubles. The same
-pattern appears across versions: with identical benchmark coefficients, the
+The coefficients and median move little while the mean doubles in magnitude.
+The benchmark includes 289,285 alternatives and each interpolation includes
+289,105. The tables alone cannot isolate the role of small denominators.
+The same pattern appears across versions: with similar benchmark coefficients, the
 unscaled women's mean was about -16.7 in 2021 and is -10.5 in 2026, while the
-percentiles agree to within 2 percent. For men, where the quality coefficient
-is twice as large, the mean and median agree.
+percentiles agree to about 2 percent. For men, where the quality coefficient
+is twice as large, the benchmark mean and median are close (-3.40 and -3.23).
 
 The conditional logit in the package gives a ratio with a conventional
 interval: -12.06 for women, 95 percent interval -14.44 to -9.67, and -3.55 for
@@ -135,14 +138,23 @@ men, interval -4.19 to -2.92, with standard errors clustered by student.
 Columns (2) and (4) add controls and interact each attribute with a
 socio-economic status (SES) index. The index is a wealth rank scaled to run
 from 0 to 1 (`subcode/14_4_wealth_index.do`), entered as a deviation from the
-gender mean. The reported MRS uses only the random-coefficient means, which is
-the value for a student at mean SES.
+gender mean. The code centers the index on chosen rows before restricting
+the sample by major, Delhi residence and available SES
+(`6_alldata_prep_updated2.do` and `7_data_for_matlab.do`). That mean need
+not equal the estimation sample mean.
 
-For women the cost coefficient is -0.10 at mean SES and rises by 0.40 per unit
-of SES. It reaches zero at 0.25 above the mean, that is, at an SES index of
-about 0.75. The index is close to uniform by construction (women's mean 0.50,
-SD 0.28; a uniform has SD 0.29), so roughly a quarter of women have a
-non-negative implied cost coefficient. The ratio is undefined there:
+The package averages each student's ratio of conditional coefficients
+without adding the fixed SES interactions. Those interactions
+vanish at mean SES. The table below instead uses the rounded group
+coefficients and adds the interactions.
+
+For women the group cost coefficient is -0.10 plus 0.40 times the deviation
+from mean SES. It reaches zero 0.25 above the centering mean.
+A uniform distribution of ranks centered at 0.50 would put one quarter at
+or above that point. Ties and sample exclusions can change that share.
+Counting women with nonnegative cost coefficients also requires each
+woman's own coefficient. The group ratio is undefined only at the zero
+and changes sign across it.
 
 | SES minus mean | Cost coefficient | Safety-to-cost MRS, thousand INR per month |
 |---|---|---|
@@ -150,22 +162,22 @@ non-negative implied cost coefficient. The ratio is undefined there:
 | -0.2 | -0.18 | 5.3 |
 | 0.0 | -0.10 | 10.7 |
 | 0.2 | -0.02 | 58.9 |
-| 0.3 | +0.02 | negative |
+| 0.3 | +0.02 | -61.6 |
 
-The table's 10.60 (INR 127,200 per year, 11.7 times mean annual tuition of INR
-10,860) is therefore the value at one point on a curve that diverges within
-the sample's SES range. The same specification with a major-by-college choice
-set gives 6.10. For men the zero lies at 0.52 above the mean, near the top of
-the range.
+The reported 10.60 (INR 127,200 per year, 11.7 times mean annual tuition of
+INR 10,860) and the 10.7 at zero in this illustration use different averages.
+The same specification with a major-by-college choice set gives 6.10.
+For men the zero lies 0.52 above their centering mean. The tables do not
+establish whether the observed ranks span either crossing.
 
 The score coefficient for women in column (2), 0.08 plus 0.26 per unit of SES,
-crosses zero 0.31 below the mean, at an SES rank near 0.19, so the quality
-trade-off is undefined for the poorest fifth of women in that column.
+crosses zero 0.31 below the centering mean. Here too the ratio
+is undefined at the crossing and reverses sign below it.
 
-The interaction also drops students with missing SES: 1,767 to 1,540 women and
+The controlled sample shrinks from 1,767 to 1,540 women and
 946 to 793 men.
 
-### 3. The mixed logit fits no better than a conditional logit
+### 3. The mixed logit improves the fit slightly
 
 | | Mixed logit | Conditional logit |
 |---|---|---|
@@ -174,16 +186,17 @@ The interaction also drops students with missing SES: 1,767 to 1,540 women and
 
 The mixed logit has two more parameters, the spreads of the safety and quality
 coefficients. The gain in fit is about one log-likelihood point for women and
-three for men. The data therefore carry little information about heterogeneity
-in tastes. For time and cost the heterogeneity is imposed by the restricted
+three for men. This comparison alone cannot establish how much tastes vary.
+For time and cost the heterogeneity is imposed by the restricted
 triangular (spread equals mean) and is not estimated. The spread estimates are
 absent from the package output: `w_regressions.tex` and `w_regressions2.tex`
 contain a header and no rows.
 
 The working paper motivates the mixed logit as relaxing the independence of
 irrelevant alternatives, the logit property that adding a near-duplicate route
-to a college raises that college's predicted share. With spreads near zero,
-the estimated model retains that property.
+to a college raises that college's predicted share. The small gain
+in fit alone does not show how closely the mixed logit
+approximates that substitution pattern.
 
 ### 4. The safety index is partly a function of travel mode by construction
 
