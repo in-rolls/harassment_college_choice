@@ -121,11 +121,13 @@ trade-off among women:
 | 500m interpolation | 0.667 | 0.063 | -10.26 | -13.20 |
 | 1500m interpolation | 0.668 | 0.064 | -10.04 | -21.44 |
 
-The coefficients and the median barely move; the mean doubles. The same
-pattern appears across versions: with similar benchmark coefficients, the
+The coefficients and median move little while the mean doubles in magnitude.
+The benchmark includes 289,285 alternatives and each interpolation includes
+289,105. The tables alone cannot isolate the role of small denominators.
+The same pattern appears across versions: with similar benchmark coefficients, the
 unscaled women's mean was about -16.7 in 2021 and is -10.5 in 2026, while the
-percentiles agree to within 2 percent. For men, where the quality coefficient
-is twice as large, the mean and median agree.
+percentiles agree to about 2 percent. For men, where the quality coefficient
+is twice as large, the benchmark mean and median are close (-3.40 and -3.23).
 
 The conditional logit in the package gives a ratio with a conventional
 interval: -12.06 for women, 95 percent interval -14.44 to -9.67, and -3.55 for
@@ -136,13 +138,18 @@ men, interval -4.19 to -2.92, with standard errors clustered by student.
 Columns (2) and (4) add controls and interact each attribute with a
 socio-economic status (SES) index. The index is a wealth rank scaled to run
 from 0 to 1 (`subcode/14_4_wealth_index.do`), entered as a deviation from the
-gender mean. The package averages each student's ratio of conditional
-coefficients without adding the fixed SES interactions. Those interactions
+gender mean. The code centers the index on chosen rows before restricting
+the sample by major, Delhi residence and available SES
+(`6_alldata_prep_updated2.do` and `7_data_for_matlab.do`). That mean need
+not equal the estimation sample mean.
+
+The package averages each student's ratio of conditional coefficients
+without adding the fixed SES interactions. Those interactions
 vanish at mean SES. The table below instead uses the rounded group
 coefficients and adds the interactions.
 
 For women the group cost coefficient is -0.10 plus 0.40 times the deviation
-from mean SES. It reaches zero 0.25 above the mean, at a rank near 0.75.
+from mean SES. It reaches zero 0.25 above the centering mean.
 A uniform distribution of ranks centered at 0.50 would put one quarter at
 or above that point. Ties and sample exclusions can change that share.
 Counting women with nonnegative cost coefficients also requires each
@@ -160,11 +167,11 @@ and changes sign across it.
 The reported 10.60 (INR 127,200 per year, 11.7 times mean annual tuition of
 INR 10,860) and the 10.7 at zero in this illustration use different averages.
 The same specification with a major-by-college choice set gives 6.10.
-For men the zero lies at 0.52 above the mean, near the top of
-the range.
+For men the zero lies 0.52 above their centering mean. The tables do not
+establish whether the observed ranks span either crossing.
 
 The score coefficient for women in column (2), 0.08 plus 0.26 per unit of SES,
-crosses zero 0.31 below the mean, at a rank near 0.19. Here too the ratio
+crosses zero 0.31 below the centering mean. Here too the ratio
 is undefined at the crossing and reverses sign below it.
 
 The controlled sample shrinks from 1,767 to 1,540 women and
